@@ -1,0 +1,13 @@
+{
+  "name": "calchub-11",
+  "version": "1.0.0",
+  "description": "Plataforma matemática colaborativa bajo arquitectura MVC en Node.js",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.22.3"
+  }
+}

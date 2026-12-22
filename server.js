@@ -21,7 +21,7 @@ const CATALOGO_ENTRADAS = [
   { codigo: 'E1', ruta: 'ecu2Variables',
     titulo: 'Ecuaciones 2 Incognitas', descripcion: 'Resolucion de sistemas lineales 2x2.'},
   { codigo: 'E2', ruta: 'ecu3Variables',
-    titulo: 'Ecuaciones 3 Incognitas', descripcion: 'Resolución de Sistemas lineales 3x3.'},
+    titulo: 'Ecuaciones 3 Incognitas', descripcion: 'Resolución de Sistemas lineales 3x3.', disponible: true},
   { codigo: 'E3', ruta: 'determinantes',
     titulo: 'Determinantes', descripcion: 'Cálculo de determinantes de matrices cuadradas (2x2, 3x3).'},
   { codigo: 'E4', ruta: 'cosenos',
@@ -71,11 +71,14 @@ if (fs.existsSync(routesDir)) {
   }
 }
 
+console.log('Set:', [...rutasActivas], 'E2:', JSON.stringify(CATALOGO_ENTRADAS[1].ruta), 'Coincide:', rutasActivas.has(CATALOGO_ENTRADAS[1].ruta));
+
+
 // Ruta principal (Portada CalcHub 11)
 app.get('/', (req, res) => {
   const entradas =CATALOGO_ENTRADAS.map((item) =>({
     ...item,
-    disponible: rutasActivas.has(item.ruta)
+    disponible: rutasActivas.has(item.ruta) || Boolean(item.disponible)
   }));
 
   res.render('index', {

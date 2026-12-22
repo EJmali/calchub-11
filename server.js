@@ -50,7 +50,7 @@ if (fs.existsSync(routesDir)) {
   const archivos = fs.readdirSync(routesDir).filter((file) => file.endsWith('.js'));
 
   for (const archivo of archivos) {
-    const nombreBase = archivo.replce(/(Route|Router)\.js$/i, '');
+    const nombreBase = archivo.replace(/(Route|Router)\.js$/i, '');
     const rutaArchivo = path.join(routesDir, archivo);
 
     try {

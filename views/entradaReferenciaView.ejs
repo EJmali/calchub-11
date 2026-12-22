@@ -1,0 +1,32 @@
+<%- include('partials/header', { titulo, cssModulo }) %>
+
+<main class="contenedor">
+  <div class="entradaReferenciaBody">
+    <a href="/" class="hm-volver">← Volver al inicio</a>
+
+    <section class="er-tarjeta">
+      <span class="er-badge">Prueba de integración</span>
+      <h1>Módulo Hola Mundo</h1>
+
+      <% if (error) { %>
+        <p class="er-error"><%= error %></p>
+      <% } else { %>
+        <p class="er-mensaje"><%= mensaje %></p>
+      <% } %>
+
+      <form action="/entradaReferencia" method="POST" class="er-form">
+        <label for="nombre">Prueba el envío POST (opcional):</label>
+        <input
+          type="text"
+          id="nombre"
+          name="nombre"
+          value="<%= nombre %>"
+          placeholder="Escribe tu nombre"
+        >
+        <button type="submit" class="er-btn">Enviar</button>
+      </form>
+    </section>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

@@ -4,7 +4,7 @@ function obtenerSaludoInicial() {
 }
 
 // validacion de metodo o flujo POST
-function enviarSaludoPersonalizado(nombre) {
+function crearSaludoPersonalizado(nombre) {
   const textoLimpio = (nombre || '').trim();
   const destinatario = (textoLimpio || 'equipo');
   return `Hola, ${destinatario} el dato va por la ruta: controlador, modelo y vista.`;
@@ -12,5 +12,5 @@ function enviarSaludoPersonalizado(nombre) {
 
 module.exports = {
   obtenerSaludoInicial,
-  enviarSaludoPersonalizado
+  crearSaludoPersonalizado
 }

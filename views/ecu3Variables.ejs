@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecuaciones 3 Incógnitas (3x3)</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        body {
+        background-color: #0d1117;
+        color: #e6edf3;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        margin: 0;
+        padding: 32px 16px;
+    }
+    .container {
+        max-width: 680px;
+        margin: 0 auto;
+        background-color: #161b22;
+        border: 1px solid #30363d;
+        border-radius: 12px;
+        padding: 28px;
+    }
+    .container a {
+        color: #58a6ff;
+        text-decoration: none;
+        font-size: 0.9rem;
+    }
+    .container a:hover {
+        text-decoration: underline;
+    }
+    h1 {
+        margin: 12px 0 6px;
+        font-size: 1.6rem;
+    }
+    .container > p {
+        color: #8b949e;
+        margin: 0 0 20px;
+    }
+    .ecuacion-fila {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+        background-color: #0d1117;
+        border: 1px solid #21262d;
+        border-radius: 8px;
+        padding: 10px 12px;
+    }
+    .ecuacion-fila input {
+        width: 72px;
+        padding: 8px;
+        text-align: center;
+        background-color: #161b22;
+        color: #e6edf3;
+        border: 1px solid #30363d;
+        border-radius: 6px;
+        font-size: 0.95rem;
+    }
+    .ecuacion-fila input:focus {
+        outline: none;
+        border-color: #58a6ff;
+    }
+    button[type="submit"] {
+        margin-top: 8px;
+        padding: 10px 20px;
+        background-color: #2f81f7;
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    button[type="submit"]:hover {
+        background-color: #1f6feb;
+    }
+    .resultado-box {
+        margin-top: 22px;
+        padding: 18px;
+        background-color: #0d1117;
+        color: #e6edf3;
+        border: 1px solid #30363d;
+        border-radius: 8px;
+    }
+    .resultado-box h2 {
+        margin: 0 0 10px;
+        font-size: 1.15rem;
+        color: #58a6ff;
+    }
+    .resultado-box ul {
+        list-style: none;
+        padding: 0;
+        margin: 12px 0 0;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+    .resultado-box li {
+        background-color: #161b22;
+        border: 1px solid #30363d;
+        border-radius: 6px;
+        padding: 8px 14px;
+    }
+    .error-msg {
+        color: #ff7b72;
+        font-weight: 600;
+        margin-top: 15px;
+    }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <a href="/">← Volver al inicio</a>
+        <h1>Sistema de Ecuaciones Lineales 3x3</h1>
+        <p>Ingresa los coeficientes de cada ecuación (Regla de Cramer):</p>
+
+        <form action="/ecu3Variables" method="POST">
+        <!-- Ecuación 1 -->
+        <div class="ecuacion-fila">
+            <input type="number" step="any" name="a1" value="<%= valores.a1 ?? '' %>" required placeholder="a1"> <span>x +</span>
+            <input type="number" step="any" name="b1" value="<%= valores.b1 ?? '' %>" required placeholder="b1"> <span>y +</span>
+            <input type="number" step="any" name="c1" value="<%= valores.c1 ?? '' %>" required placeholder="c1"> <span>z =</span>
+            <input type="number" step="any" name="d1" value="<%= valores.d1 ?? '' %>" required placeholder="d1">
+        </div>
+
+        <!-- Ecuación 2 -->
+        <div class="ecuacion-fila">
+            <input type="number" step="any" name="a2" value="<%= valores.a2 ?? '' %>" required placeholder="a2"> <span>x +</span>
+            <input type="number" step="any" name="b2" value="<%= valores.b2 ?? '' %>" required placeholder="b2"> <span>y +</span>
+            <input type="number" step="any" name="c2" value="<%= valores.c2 ?? '' %>" required placeholder="c2"> <span>z =</span>
+            <input type="number" step="any" name="d2" value="<%= valores.d2 ?? '' %>" required placeholder="d2">
+        </div>
+
+        <!-- Ecuación 3 -->
+        <div class="ecuacion-fila">
+            <input type="number" step="any" name="a3" value="<%= valores.a3 ?? '' %>" required placeholder="a3"> <span>x +</span>
+            <input type="number" step="any" name="b3" value="<%= valores.b3 ?? '' %>" required placeholder="b3"> <span>y +</span>
+            <input type="number" step="any" name="c3" value="<%= valores.c3 ?? '' %>" required placeholder="c3"> <span>z =</span>
+            <input type="number" step="any" name="d3" value="<%= valores.d3 ?? '' %>" required placeholder="d3">
+        </div>
+
+        <button type="submit">Calcular Sistema</button>
+        </form>
+
+        <% if (error) { %>
+        <p class="error-msg"><%= error %></p>
+        <% } %>
+
+        <% if (resultado) { %>
+        <section class="resultado-box">
+            <h2>Resultados</h2>
+            <p><strong>Determinantes:</strong> Δ = <%= resultado.detA %> | Δx = <%= resultado.detX %> | Δy = <%= resultado.detY %> | Δz = <%= resultado.detZ %></p>
+
+            <% if (resultado.tieneSolucionUnica) { %>
+            <ul>
+                <li><strong>x =</strong> <%= resultado.x %></li>
+                <li><strong>y =</strong> <%= resultado.y %></li>
+                <li><strong>z =</strong> <%= resultado.z %></li>
+            </ul>
+            <% } else { %>
+            <p><strong>Aviso:</strong> <%= resultado.mensaje %></p>
+            <% } %>
+        </section>
+        <% } %>
+    </main>
+</body>
+</html>

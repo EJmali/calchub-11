@@ -25,7 +25,7 @@
       <article class="tarjeta-entrada <%= entrada.disponible ? 'activa' : 'pendiente' %>">
         <div class="tarjeta-top">
           <span class="badge-codigo"><%= entrada.codigo %></span>
-          <span class="badge-estado"><%= entrada.disponible ? 'estado-ok' : 'estado-pendiente' %>
+          <span class="badge-estado <%= entrada.disponible ? 'estado-ok' : 'estado-pendiente'%>">
             <%= entrada.disponible ? 'Disponible' : 'Pendiente' %>
           </span>
         </div>

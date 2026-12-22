@@ -1,5 +1,5 @@
 // Devolviendo un mensaje fijo para validar el flujo GET
-function obtenerSaludo() {
+function obtenerSaludoInicial() {
   return ("Hola a este es mi modulo de referencia!");
 }
 
@@ -11,6 +11,6 @@ function enviarSaludoPersonalizado(nombre) {
 }
 
 module.exports = {
-  obtenerSaludo,
+  obtenerSaludoInicial,
   enviarSaludoPersonalizado
 }
